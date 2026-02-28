@@ -7,7 +7,7 @@ class ChatsController < ApplicationController
     @chat.user = current_user
 
     if @chat.save
-      redirect_to chat_path(@chat)
+      redirect_to chat_path(@chat) # <- regarrega a pagina por completo
     else
       @chats = @challenge.chats.where(user: current_user)
       render "challenges/show"
